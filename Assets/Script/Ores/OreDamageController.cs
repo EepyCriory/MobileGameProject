@@ -22,11 +22,17 @@ namespace OreController
         [SerializeField] private int _basePlayerHits = 1;
         public int _totalPlayerExtraHits;
         [SerializeField] private int _finalPlayerHits;
-
         public float _finalOnHitDamage;
+
+        [Header("Pickaxe Related")]
+        [SerializeField] private string _currentPickaxeTier;
         #endregion
 
         #region Unity Callbacks
+        void Start()
+        {
+            _currentBaseDamage = 1;
+        }
         #endregion
 
         #region Public Methods
@@ -44,6 +50,11 @@ namespace OreController
         {
             OnPlayerDamage();
             OreDamage?.Invoke();
+        }
+        public void PickaxeTierUpdate(int newDamage, string newPickaxe)
+        {
+            _currentBaseDamage = newDamage;
+            _currentPickaxeTier = newPickaxe;
         }
         #endregion
 

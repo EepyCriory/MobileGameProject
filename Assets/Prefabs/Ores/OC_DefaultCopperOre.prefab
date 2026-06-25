@@ -13,8 +13,12 @@ PrefabInstance:
       value: Copper
       objectReference: {fileID: 0}
     - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
+      propertyPath: _oreValue
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
       propertyPath: _baseHealth
-      value: 50
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
       propertyPath: _dropMaterialType

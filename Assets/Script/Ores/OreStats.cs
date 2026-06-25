@@ -14,6 +14,7 @@ public class OreStats : MonoBehaviour
     public bool _isVariant; //False = Default ; True = Variant
     public string _variantType; //Deepslate or Dense
     public int _baseDropMaterialAmount; //No variant = 1 ; Deepslate = 3 ; Dense = 9
+    public int _oreValue;
     
     [Header("Health Points Related")]
 	[SerializeField] private float _baseHealth;

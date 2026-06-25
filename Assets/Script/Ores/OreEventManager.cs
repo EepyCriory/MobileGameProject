@@ -11,6 +11,8 @@ namespace OreController
 		[Header("Ore Script References")]
 		[SerializeField] private OreSpawnController _spawnController;
 		[SerializeField] private OreDamageController _damageController;
+		[SerializeField] private OreProgressController _progressController;
+		[SerializeField] private OreSoundController _soundController;
 
         [Header("Current Ore Related")]
         [SerializeField] private OreStats _currentOreStats;
@@ -23,6 +25,8 @@ namespace OreController
         {
             _spawnController = GetComponent<OreSpawnController>();
 			_damageController = GetComponent<OreDamageController>();
+			_progressController = GetComponent<OreProgressController>();
+			_soundController	 = GetComponent<OreSoundController>();
         }
 
         void Start()
@@ -30,6 +34,9 @@ namespace OreController
 			_spawnController.OreSpawn += OnOreSpawned;
 
 			_damageController.OreDamage += OnOreDamage;
+
+			_progressController.OreTierUpdate += OnOreTierUpdate;
+			_progressController.PickaxeTierUpdate += OnPickaxeTierUpdate;
         }
 
 		void Update()
@@ -48,12 +55,24 @@ namespace OreController
 			_currentOreStats = null;
 			_damageController.OreDestroyed();
             _spawnController.OreDestroyed();
+			_progressController.OreDestroyed(_currentOreStats._oreValue, _currentOreStats._oreType);
         }
         private void OnOreSpawned()
         {
             NewOreStatCollection();
             _damageController.OreSpawned();
         }
+        #endregion
+
+        #region OreTier
+		private void OnOreTierUpdate()
+		{
+			_spawnController.OreTierUpdate(_progressController._currentOreTier);
+		}
+		private void OnPickaxeTierUpdate()
+		{
+			_damageController._currentBaseDamage = _progressController._currentBaseDamage;
+		}
         #endregion
 
         #region OreDamage

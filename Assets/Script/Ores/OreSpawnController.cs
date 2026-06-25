@@ -43,9 +43,10 @@ namespace OreController
         #region Unity Callbacks
         void Start()
         {
+            _currentOreTier = 0;
             if (_oreExists == false)
             {
-                StartCoroutine(OreSpawnCooldown());
+                StartCoroutine(OreSpawnCooldown(0.01f));
             }
         }
 
@@ -53,7 +54,7 @@ namespace OreController
         {
             if (_oreExists == false)
             {
-                StartCoroutine(OreSpawnCooldown()); 
+                StartCoroutine(OreSpawnCooldown(3)); 
             }
         }
         #endregion
@@ -63,6 +64,11 @@ namespace OreController
         {
             _oreExists = false;
             Destroy(_spawnedOre);
+        }
+
+        public void OreTierUpdate(int newOreTier)
+        {
+            _currentOreTier = newOreTier;
         }
         #endregion
 
@@ -407,10 +413,10 @@ namespace OreController
         }
         #endregion
 
-        private IEnumerator OreSpawnCooldown()
+        private IEnumerator OreSpawnCooldown(float spawnTime)
         {
             _oreExists = true;
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(spawnTime);
             SpawnOre();
             _spawnedOre.transform.parent = _spawnPoint.transform;
             OreSpawn?.Invoke();

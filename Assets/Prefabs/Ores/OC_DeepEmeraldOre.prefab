@@ -13,12 +13,16 @@ PrefabInstance:
       value: Emerald
       objectReference: {fileID: 0}
     - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
+      propertyPath: _oreValue
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
       propertyPath: _isVariant
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
       propertyPath: _baseHealth
-      value: 2500
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 1338489889550720991, guid: 901c5be417de1624f86afe1f1da545cc, type: 3}
       propertyPath: _variantType
