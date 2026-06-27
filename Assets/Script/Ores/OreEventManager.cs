@@ -12,12 +12,12 @@ namespace OreController
 		[SerializeField] private OreSpawnController _spawnController;
 		[SerializeField] private OreDamageController _damageController;
 		[SerializeField] private OreProgressController _progressController;
+		[SerializeField] private OreUIController _uiController;
 		[SerializeField] private OreSoundController _soundController;
 
         [Header("Current Ore Related")]
         [SerializeField] private OreStats _currentOreStats;
-        [SerializeField] private string _dropMaterialType; //Will match the Ore Type
-        [SerializeField] private int  _baseDropMaterialAmount; //Will match the Ore Type
+        [SerializeField] private OreBreaking _currentOreBreaking;
         #endregion
 
         #region Unity Callbacks
@@ -38,11 +38,6 @@ namespace OreController
 			_progressController.OreTierUpdate += OnOreTierUpdate;
 			_progressController.PickaxeTierUpdate += OnPickaxeTierUpdate;
         }
-
-		void Update()
-		{
-
-		}
 		#endregion
 
 		#region Public Methods
@@ -52,15 +47,15 @@ namespace OreController
 		#region Ore Spawn Destroy
 		private void OnOreDestroy()
 		{
-			_currentOreStats = null;
-			_damageController.OreDestroyed();
-            _spawnController.OreDestroyed();
 			_progressController.OreDestroyed(_currentOreStats._oreValue, _currentOreStats._oreType);
+			_currentOreStats = null;
+            _currentOreBreaking = null;
+            _spawnController.OreDestroyed();
+			_uiController.OreProgress(_progressController._totalOreDestroyedValue, _progressController._currentThreshold);
         }
         private void OnOreSpawned()
         {
             NewOreStatCollection();
-            _damageController.OreSpawned();
         }
         #endregion
 
@@ -68,27 +63,36 @@ namespace OreController
 		private void OnOreTierUpdate()
 		{
 			_spawnController.OreTierUpdate(_progressController._currentOreTier);
+			_uiController.OreTierUpdate(_progressController._currentOreTier);
 		}
 		private void OnPickaxeTierUpdate()
 		{
 			_damageController._currentBaseDamage = _progressController._currentBaseDamage;
+			_uiController.PickaxeDamage(_progressController._currentBaseDamage);
+			_uiController.PickaxeProgress(_progressController._destroyProgress, _progressController._destroyOre);
+			_uiController.PickaxeName(_progressController._currentPickaxeTier);
 		}
         #endregion
 
         #region OreDamage
         private void OnOreDamage()
 		{
-			_currentOreStats.OreDamaged(_damageController._finalOnHitDamage);
-
+            _currentOreStats.OreDamaged(_damageController._finalOnHitDamage);
         }
+
+		private void OnOreHealthSplitUpdate()
+		{
+            _currentOreBreaking.OreDamaged(_currentOreStats._currentHealthSplit);
+
+		}
         #endregion
 
         private void NewOreStatCollection()
 		{
             _currentOreStats = GetComponentInChildren<OreStats>();
-			_dropMaterialType = _currentOreStats._dropMaterialType;
-			_baseDropMaterialAmount = _currentOreStats._baseDropMaterialAmount;
+            _currentOreBreaking = GetComponentInChildren<OreBreaking>();
 			_currentOreStats.OreDestroyed += OnOreDestroy;
+			_currentOreStats.OreHealthSplitUpdated += OnOreHealthSplitUpdate;
         }
         #endregion
     }

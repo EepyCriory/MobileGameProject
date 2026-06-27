@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace OreController
 {
@@ -11,9 +10,6 @@ namespace OreController
         #endregion
 
         #region Fields
-        [Header("Current Ore Related")]
-        [SerializeField] private bool _oreExists;
-
         [Header("Ore Damage")]
         public float _currentBaseDamage;
         public float _currentDamageMultiplier;
@@ -32,20 +28,11 @@ namespace OreController
         void Start()
         {
             _currentBaseDamage = 1;
+		    _currentPickaxeTier = "Stone";
         }
         #endregion
 
         #region Public Methods
-        public void OreSpawned()
-        {
-            _oreExists = true;
-        }
-
-        public void OreDestroyed()
-        {
-            _oreExists = false;
-        }
-
         public void DamageOre()
         {
             OnPlayerDamage();

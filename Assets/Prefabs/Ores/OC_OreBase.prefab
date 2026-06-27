@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 4816092255451512367}
   - component: {fileID: 1997262905946401903}
   - component: {fileID: 1338489889550720991}
+  - component: {fileID: 6559489596567585104}
   m_Layer: 5
   m_Name: OC_OreBase
   m_TagString: Untagged
@@ -105,8 +106,8 @@ RectTransform:
   m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7791016110469309472}
   - {fileID: 6495638459825602307}
+  - {fileID: 7791016110469309472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -139,9 +140,27 @@ MonoBehaviour:
   _isVariant: 0
   _variantType: 
   _baseDropMaterialAmount: 0
+  _oreValue: 0
   _baseHealth: 0
   _starterHealth: 0
   _currentHealth: 0
+  _currentHealthSplit: 0
+--- !u!114 &6559489596567585104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2765430787800514409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93dbcebf76c040b46a7c4361d9cc88b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OreBreaking
+  _breakImg: {fileID: 5307789038270750250}
+  _25: {fileID: -2403889165659293698, guid: 2ae5e7eb2e93d3348be8771e180518ee, type: 3}
+  _50: {fileID: -1474371198823572586, guid: 434d0b7080aaf6246813d3f9091b8062, type: 3}
+  _75: {fileID: -564756229414988486, guid: 7dfb030ae45aeae4b94ac40daddaa09b, type: 3}
 --- !u!1 &2870665562861720670
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,7 +173,7 @@ GameObject:
   - component: {fileID: 8677261137908221339}
   - component: {fileID: 5307789038270750250}
   m_Layer: 5
-  m_Name: OreGlow
+  m_Name: OreBreak
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169,7 +188,7 @@ RectTransform:
   m_GameObject: {fileID: 2870665562861720670}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4816092255451512367}
@@ -207,7 +226,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7a7a3dad90e4f15409dff7a40b1acfaa, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

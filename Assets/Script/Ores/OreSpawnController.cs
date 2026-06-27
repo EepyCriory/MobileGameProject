@@ -46,7 +46,7 @@ namespace OreController
             _currentOreTier = 0;
             if (_oreExists == false)
             {
-                StartCoroutine(OreSpawnCooldown(0.01f));
+                StartCoroutine(OreSpawnCooldown(0.005f));
             }
         }
 
@@ -54,7 +54,7 @@ namespace OreController
         {
             if (_oreExists == false)
             {
-                StartCoroutine(OreSpawnCooldown(3)); 
+                StartCoroutine(OreSpawnCooldown(0.25f)); 
             }
         }
         #endregion
