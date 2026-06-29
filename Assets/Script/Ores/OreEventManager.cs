@@ -37,6 +37,7 @@ namespace OreController
 
 			_progressController.OreTierUpdate += OnOreTierUpdate;
 			_progressController.PickaxeTierUpdate += OnPickaxeTierUpdate;
+			_progressController.AdvanceSound += OnAdvanceSound;
         }
 		#endregion
 
@@ -47,6 +48,7 @@ namespace OreController
 		#region Ore Spawn Destroy
 		private void OnOreDestroy()
 		{
+			_soundController.Destroy();
 			_progressController.OreDestroyed(_currentOreStats._oreValue, _currentOreStats._oreType);
 			_currentOreStats = null;
             _currentOreBreaking = null;
@@ -68,7 +70,7 @@ namespace OreController
 		private void OnPickaxeTierUpdate()
 		{
 			_damageController._currentBaseDamage = _progressController._currentBaseDamage;
-			_uiController.PickaxeDamage(_progressController._currentBaseDamage);
+            _uiController.PickaxeDamage(_progressController._currentBaseDamage);
 			_uiController.PickaxeProgress(_progressController._destroyProgress, _progressController._destroyOre);
 			_uiController.PickaxeName(_progressController._currentPickaxeTier);
 		}
@@ -77,6 +79,7 @@ namespace OreController
         #region OreDamage
         private void OnOreDamage()
 		{
+			_soundController.Break();
             _currentOreStats.OreDamaged(_damageController._finalOnHitDamage);
         }
 
@@ -86,6 +89,11 @@ namespace OreController
 
 		}
         #endregion
+
+		private void OnAdvanceSound()
+		{
+			_soundController.Advance();
+		}
 
         private void NewOreStatCollection()
 		{

@@ -2,27 +2,27 @@ using UnityEngine;
 
 public class OreSoundController : MonoBehaviour
 {
-	#region Properties
-	#endregion
-
 	#region Fields
-	#endregion
-
-	#region Unity Callbacks
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
+	[Header("Sounds")]
+	[SerializeField] private AudioSource _advance;
+	[SerializeField] private AudioSource _break;
+	[SerializeField] private AudioSource _destroy;
 	#endregion
 	
 	#region Public Methods
-	#endregion
-	
-	#region Private Methods
+	public void Advance()
+	{
+		_advance.Play();
+	}
+
+	public void Break()
+	{
+		_break.Play();
+	}
+
+	public void Destroy()
+	{
+		_destroy.Play();
+	}
 	#endregion
 }
